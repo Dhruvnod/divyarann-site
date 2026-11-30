@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Void Bow · Divyarann</title>
+<meta name="description" content="The bow from Chapter Eight, in three dimensions: watch it form, draw it, and let go.">
+<meta name="theme-color" content="#07060b">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Divyarann">
+<link rel="alternate" type="application/rss+xml" title="Divyarann: new chapters" href="/feed.xml">
+<link rel="canonical" href="https://www.divyarann.com/void-bow/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Divyarann">
+<meta property="og:title" content="The Void Bow · Divyarann">
+<meta property="og:description" content="The bow from Chapter Eight, in three dimensions: watch it form, draw it, and let go.">
+<meta property="og:url" content="https://www.divyarann.com/void-bow/">
+<meta property="og:image" content="https://www.divyarann.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>window.goatcounter = { no_onload: true };</script>
+<script data-goatcounter="https://divyarann.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+/* the bow's page opens once the reader has read Chapter Eight (their progress on this device: divyarann-progress, as the rest of the site keeps it) */
+(function () { var r = 0, P = {}; try { P = JSON.parse(localStorage.getItem("divyarann-progress") || "{}") || {}; } catch (e) {}
+  if (P.demo) r = +P.demo; else for (var k in (P.read || {})) r = Math.max(r, +k);
+  if (Math.min(r, 9) < 8) document.documentElement.classList.add("sealed"); })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Source+Serif+4:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400..500&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.module.min.js","https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.js":"https://cdn.jsdelivr.net/npm/three@0.186.1/build/three.core.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.1/examples/jsm/"}}</script>
+<style>
+/* The live bow page (prototype, 23 November 2026). Akash palette and the site's four faces; nothing under 14 px, no tracked capitals. */
+:root { --ground: #010005; --ink: #07060b; --ink-2: #0e0c15; --bone: #e9e3d8; --bone-2: #c9c2b7; --muted: #8b8593; --line: rgba(233,227,216,.12); --line-2: rgba(233,227,216,.24); --accent: #b9a8ff; --gold: #d9b56a;
+  --f-display: "Instrument Serif", Georgia, serif; --f-body: "Source Serif 4", Georgia, serif; --f-ui: "Instrument Sans", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--ground); color: var(--bone); }
+body { font-family: var(--f-body); font-size: 20px; line-height: 1.65; overflow-x: clip; -webkit-font-smoothing: antialiased; }
+canvas#bow { position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; touch-action: pan-y; }
+.still { position: fixed; inset: 0; z-index: 0; display: none; background: center 40% / contain no-repeat url(void-bow-art.webp), var(--ground); }
+.no-gl .still { display: block; } .no-gl canvas#bow { display: none; }
+.bar { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; justify-content: space-between; align-items: center; padding: calc(18px + env(safe-area-inset-top)) clamp(18px, 4vw, 40px) 18px; font-family: var(--f-ui); font-size: 15px; pointer-events: none; }
+.bar > * { pointer-events: auto; }
+.bar a { color: var(--bone-2); text-decoration: none; }
+.btn { font: 500 15px var(--f-ui); color: var(--bone); background: rgba(14,12,21,.72); border: 1px solid var(--line-2); padding: 10px 16px; min-height: 44px; border-radius: 999px; cursor: pointer; backdrop-filter: blur(6px); }
+.btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+main { position: relative; z-index: 10; }
+section { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 0 clamp(20px, 6vw, 90px); }
+section.right { justify-content: flex-end; }
+.card { max-width: min(30rem, 88vw); }
+h1 { font: 400 clamp(56px, 10vw, 150px)/.9 var(--f-display); margin: 0 0 .25em; letter-spacing: -.01em; }
+.kicker { font: 400 16px var(--f-ui); color: var(--muted); margin: 0 0 1.2em; }
+blockquote { margin: 0; font-style: italic; font-size: clamp(20px, 2.1vw, 26px); line-height: 1.55; color: var(--bone); text-shadow: 0 2px 24px #000, 0 0 2px #000; }
+blockquote cite { display: block; margin-top: .9em; font: 400 15px var(--f-ui); font-style: normal; color: var(--muted); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.reveal.in { opacity: 1; transform: none; }
+#draw { min-height: 260vh; align-items: flex-start; }
+#draw .stick { position: sticky; top: 0; height: 100vh; height: 100svh; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: clamp(40px, 9vh, 110px); gap: 18px; }
+.hold { position: relative; width: 132px; height: 132px; border-radius: 50%; border: 0; background: rgba(14,12,21,.55); color: var(--bone); font: 500 16px var(--f-ui); cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: none; backdrop-filter: blur(4px); }
+.hold svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.hold circle { fill: none; stroke-width: 3; }
+.hold .trk { stroke: var(--line-2); } .hold .val { stroke: var(--accent); stroke-linecap: round; filter: drop-shadow(0 0 6px var(--accent)); }
+.hint { font: 400 15px var(--f-ui); color: var(--muted); text-align: center; min-height: 1.6em; }
+.after { position: absolute; top: 14vh; left: 0; right: 0; margin: 0; padding: 0 20px; font: italic 400 clamp(22px, 2.4vw, 30px) var(--f-body); opacity: 0; transition: opacity 1.2s; text-shadow: 0 2px 24px #000; text-align: center; }
+.after.in { opacity: 1; }
+footer { position: relative; z-index: 10; padding: 30vh 20px 60px; text-align: center; font: 400 15px var(--f-ui); color: var(--muted); }
+footer a { color: var(--accent); }
+.bar nav { display: flex; gap: 10px; align-items: center; }
+.bar .lnk { color: var(--bone-2); text-decoration: none; padding: 10px 6px; min-height: 44px; display: inline-flex; align-items: center; }
+.bar .lnk:hover { color: var(--bone); }
+.gate { display: none; position: fixed; inset: 0; z-index: 15; place-items: center; padding: 24px; text-align: center; background: radial-gradient(60% 50% at 50% 45%, rgba(110,80,220,.10), transparent 70%), var(--ground); }   /* nothing of the bow shows before Chapter Eight */
+.gate > div { position: relative; max-width: 30rem; }
+.gate h1 { font-size: clamp(44px, 8vw, 96px); }
+.gate p { color: var(--bone-2); }
+.gate a { color: var(--accent); }
+.sealed main, .sealed footer, .sealed canvas#bow, .sealed .loading, .sealed #soundBtn, .sealed .still { display: none !important; }
+.sealed .gate { display: grid; }
+.ends { display: flex; gap: 22px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; font-size: 16px; }
+.perf { position: fixed; left: 10px; bottom: 10px; z-index: 30; font: 14px/1.3 ui-monospace, monospace; color: var(--bone-2); background: rgba(0,0,0,.6); padding: 6px 8px; display: none; white-space: pre; }
+.show-perf .perf { display: block; }
+.loading { position: fixed; inset: 0; z-index: 40; display: grid; place-items: center; background: var(--ground); font: 400 15px var(--f-ui); color: var(--muted); transition: opacity .9s; }
+.loaded .loading { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { transition: none; opacity: 1; transform: none; } }
+@media (max-width: 700px) { section, section.right { justify-content: flex-start; align-items: flex-end; padding-bottom: 14vh; } blockquote { font-size: 19px; } }
+</style>
+</head>
+<body>
+<canvas id="bow" aria-hidden="true"></canvas>
+<div class="still" role="img" aria-label="The Void Bow: a black recurve bow veined with violet light"></div>
+<div class="loading" aria-hidden="true">The bow is forming…</div>
+<div class="bar"><a class="lnk" href="/">Divyarann</a><nav><a class="lnk" href="/codex/">Codex</a><button class="btn" id="soundBtn" aria-pressed="false">Sound off</button></nav></div>
+<div class="gate" role="region" aria-label="Sealed"><div><p class="kicker">A truth of the wheel</p><h1>Sealed</h1><p>This opens when you have read Chapter Eight.</p><p><a href="/read/8/">Read Chapter Eight</a> · <a href="/codex/">Back to the codex</a></p></div></div>
+
+<main id="top">
+  <section id="s-hero" data-shot="hero">
+    <div class="card">
+      <p class="kicker reveal">From Chapter Eight</p>
+      <h1 class="reveal">The Void Bow</h1>
+      <blockquote class="reveal">It built itself along his left arm from the fist outward, and it was black.<cite>Chapter Eight, Sankalpa</cite></blockquote>
+    </div>
+  </section>
+  <section id="s-veins" class="right" data-shot="close">
+    <div class="card"><blockquote class="reveal">Not painted black, not dark: black the way the gap in the sky was black, a black with depth, and through the depth, along seams like the joins between plates of stone, ran veins of violet light that moved.</blockquote></div>
+  </section>
+  <section id="s-string" data-shot="string">
+    <div class="card"><blockquote class="reveal">A string came into being between the tips with a sound like a held breath.</blockquote></div>
+  </section>
+  <section id="draw" data-shot="draw">
+    <div class="stick">
+      <p class="after" id="after">The arrow was still going.</p>
+      <button class="hold" id="hold" aria-label="Hold to draw the bow"><svg viewBox="0 0 132 132"><circle class="trk" cx="66" cy="66" r="62"/><circle class="val" id="ring" cx="66" cy="66" r="62" stroke-dasharray="389.6" stroke-dashoffset="389.6"/></svg><span id="holdTxt">Hold to draw</span></button>
+      <p class="hint" id="hint">Press and hold. Let go when the ring is full.</p>
+    </div>
+  </section>
+  <section id="s-around" class="right" data-shot="around">
+    <div class="card"><blockquote class="reveal">It had the shape of a bow because his hands were holding a bow, and it was taller than he was.</blockquote></div>
+  </section>
+  <section id="s-gone" data-shot="gone">
+    <div class="card"><blockquote class="reveal">The bow was gone. He did not remember it going.</blockquote></div>
+  </section>
+</main>
+<footer><p class="ends"><a href="/codex/">Back to the codex</a><a href="/read/">The chapters</a></p><p>The words are from Chapter Eight, Sankalpa. © 2026 Dhruv.</p></footer>
+<div class="perf" id="perf"></div>
+<script>if (!document.documentElement.classList.contains("sealed")) { var s = document.createElement("script"); s.type = "module"; s.src = "bow.js?v=5a8d844103"; document.body.appendChild(s); }
+/* a visit to this page, counted like the rest of the site's (GoatCounter, when the site has it; never with ?nocount=1) */
+addEventListener("load", function () { var n = 0, i = setInterval(function () { var g = window.goatcounter;
+  if (g && g.count) { clearInterval(i); try { if (!/[?&]nocount=1/.test(location.search)) g.count({ path: "/void-bow/" }); } catch (e) {} } else if (++n > 40) clearInterval(i); }, 250); });</script>
+<noscript><style>.still { display: block; } .loading { display: none; }</style></noscript>
+</body>
+</html>

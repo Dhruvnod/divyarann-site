@@ -368,6 +368,7 @@ html.dv-weak.entered:not(.dv-still):not(.no-webgl) .title { animation: riseAll 1
 .cx dl { margin: 0; display: grid; gap: 4px; }
 .cx dt { font-family: var(--f-display); font-size: 24px; font-weight: 400; margin-top: 14px; }
 .cx dd { margin: 0; color: var(--bone-2); font-size: var(--fs-text); line-height: 1.55; }
+.cx dd .cx-go { display: inline-block; margin-top: 6px; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding: 6px 0; min-height: 44px; }   /* the bow's entry opens its own page (30 November 2026) */
 .cx dt.is-sealed { margin-top: 18px; font-family: var(--f-ui); font-size: var(--fs-label); font-weight: 400; letter-spacing: var(--ls-label); color: var(--seal-ink); }
 .cx dd.is-sealed { margin: 0; font-style: italic; font-size: var(--fs-fine); color: var(--muted); }   /* a sealed entry says so in two quiet lines, not in a wall of capitals */
 

@@ -768,7 +768,7 @@ window.PR_MANIFEST = {"pal":{"akash":{"aura":{"file":"/assets/wheel/akash_aura.w
   function onClick(e) {
     if (e.target.closest && e.target.closest("a, button, input, label, summary, .proto, .bar, .menu, .intro")) return;
     var s = sectorAt(e); if (!s) return;
-    if (s.outer && s.petal <= 1) { if (s.petal === 0 && reached >= 8) { nav("/powers/", "#powers"); return; } var p = truthPos(s.petal); flareAt(p[0], p[1], 0.7, 900); showHint(e, "<b>Sealed</b>It opens when you reach its chapter"); return; }
+    if (s.outer && s.petal <= 1) { if (s.petal === 0 && reached >= 8) { location.assign("/void-bow/"); return; } var p = truthPos(s.petal); flareAt(p[0], p[1], 0.7, 900); showHint(e, "<b>Sealed</b>It opens when you reach its chapter"); return; }
     var c = CH.filter(function (x) { return x.n === s.ch + 1; })[0];
     if (c) nav("/read/" + c.n + "/", "#ch-" + c.n); else showHint(e, "<b>Sealed</b>Chapter " + WORDS[s.ch + 1] + " is not out yet");
   }

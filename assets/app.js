@@ -230,7 +230,7 @@
     const kinds = [["person", "People"], ["place", "Places"], ["thing", "Things"], ["sign", "Signs"]];
     const groups = kinds.map(([k, label]) => {
       const items = C.codex.filter((e) => e.kind === k); if (!items.length) return "";
-      return `<div><h3>${label}</h3><dl>${items.map((e) => e.ch <= shown ? `<dt>${esc(e.name)}</dt><dd>${esc(e.text)}</dd>` : `<dt class="is-sealed">Sealed until Chapter ${WORDS[e.ch]}</dt><dd class="is-sealed">Opens when you read it.</dd>`).join("")}</dl></div>`;
+      return `<div><h3>${label}</h3><dl>${items.map((e) => e.ch <= shown ? `<dt>${esc(e.name)}</dt><dd>${esc(e.text)}${e.id === "black-bow" ? ` <a class="cx-go" href="/void-bow/">See it, and draw it →</a>` : ""}</dd>` : `<dt class="is-sealed">Sealed until Chapter ${WORDS[e.ch]}</dt><dd class="is-sealed">Opens when you read it.</dd>`).join("")}</dl></div>`;
     }).join("");
     return `
       <section class="page-head"><p class="kicker"><span>${shown} of ${C.released} chapters read</span></p><h1 class="page-title">Codex</h1>
@@ -916,10 +916,12 @@
   const track = visits.event;
   { const ua = navigator.userAgent; if (/Instagram/i.test(ua)) track("inapp-instagram"); else if (/FBAN|FBAV|FB_IAB/.test(ua)) track("inapp-facebook"); }
   // moving between pages without reloading: internal links push the path, the back button pops it
-  function nav(path) { if (path === location.pathname + location.search) return; history.pushState(null, "", path); go(false); }
+  // pages that are not the app's (the bow's page, /void-bow/, with its own three.js scene) load as pages of their own
+  const OUTSIDE = /^\/void-bow\//;
+  function nav(path) { if (OUTSIDE.test(path)) { location.assign(path); return; } if (path === location.pathname + location.search) return; history.pushState(null, "", path); go(false); }
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
-    const url = new URL(a.href, location.href); if (url.origin !== location.origin || /\.(xml|png|jpg|webp|txt|json)$/.test(url.pathname)) return;
+    const url = new URL(a.href, location.href); if (url.origin !== location.origin || /\.(xml|png|jpg|webp|txt|json)$/.test(url.pathname) || OUTSIDE.test(url.pathname)) return;
     e.preventDefault();
     { const m = /^\/read\/(\d+)\/?$/.exec(url.pathname); if (m && current && current.name !== "reader") track(`begin-ch${m[1]}-from-${current.name}`); }
     nav(url.pathname);
