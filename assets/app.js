@@ -230,7 +230,7 @@
     const kinds = [["person", "People"], ["place", "Places"], ["thing", "Things"], ["sign", "Signs"]];
     const groups = kinds.map(([k, label]) => {
       const items = C.codex.filter((e) => e.kind === k); if (!items.length) return "";
-      return `<div><h3>${label}</h3><dl>${items.map((e) => e.ch <= shown ? `<dt>${esc(e.name)}</dt><dd>${esc(e.text)}${e.id === "black-bow" ? ` <a class="cx-go" href="/void-bow/">See it, and draw it →</a>` : ""}</dd>` : `<dt class="is-sealed">Sealed until Chapter ${WORDS[e.ch]}</dt><dd class="is-sealed">Opens when you read it.</dd>`).join("")}</dl></div>`;
+      return `<div><h3>${label}</h3><dl>${items.map((e) => e.ch <= shown ? `<dt>${esc(e.name)}</dt><dd>${esc(e.text)}${e.id === "black-bow" ? ` <a class="cx-go" href="/powers/void-bow/">See it, and draw it →</a>` : ""}</dd>` : `<dt class="is-sealed">Sealed until Chapter ${WORDS[e.ch]}</dt><dd class="is-sealed">Opens when you read it.</dd>`).join("")}</dl></div>`;
     }).join("");
     return `
       <section class="page-head"><p class="kicker"><span>${shown} of ${C.released} chapters read</span></p><h1 class="page-title">Codex</h1>
@@ -262,6 +262,17 @@
   const author = () => `<section class="page-head"><h1 class="page-title">${esc(C.authorFull || C.author)}</h1></section>
       <section class="about">${paras(C.authorBio) || "<p>A few words from the author are on their way.</p>"}<p>Write to hello@divyarann.com.</p></section>${foot()}`;
   const sealedPage = (kick, title, line) => `<section class="page-head sealed-page">${kick ? `<p class="kicker"><span>${kick}</span></p>` : ""}<h1 class="page-title">${title}</h1><p class="page-lede">${line}</p><p class="sealed-line">${esc(nextLine())}${cd()}</p></section>${foot()}`;
+  // ---------- Powers (/powers/): the bow's own page opens here for a reader who has read Chapter Eight (3 December 2026, the author: it belongs under Powers) ----------
+  function powers() {
+    const r = DVR.reached(), lede = "One energy, latent in everyone, answering what a person is actually resolved to do." + (r < 7 ? " Nobody has awakened yet." : "");
+    if (C.released < 8 || r < 8) return sealedPage("", "Powers", esc(lede)).replace('<p class="sealed-line">', '<p class="sealed-line">Sealed until Chapter Eight. ');
+    const bow = (C.codex || []).find((e) => e.id === "black-bow") || { name: "The Void Bow", text: "" };
+    return `<section class="page-head"><h1 class="page-title">Powers</h1><p class="page-lede">${esc(lede)}</p></section>
+      <section class="power"><a class="power-art" href="/powers/void-bow/" aria-hidden="true" tabindex="-1"><img src="/powers/void-bow/void-bow-art.webp" alt="" loading="lazy" decoding="async"></a>
+        <div class="power-text"><p class="kicker"><span>Samyukt · Chapter Eight</span></p><h2>${esc(bow.name)}</h2><p>${esc(bow.text)}</p>
+        <p><a class="cta" href="/powers/void-bow/">See it, and draw it</a></p></div></section>${foot()}`;
+  }
+
   // ---------- the Seven Tears atlas (/tears/) ----------
   // Dwarka at night opens from Chapter One (the city view, atlas city.js: our own map of the sector grid, the places the author has pinned and the characters' journeys); the globe (atlas.js, the stations
   // and the seven concentrations) opens from Chapter Two, with a way down into Dwarka. Since 29 October the page opens any of seven cities: Dwarka's tear is marked from Chapter Six and the other six cities
@@ -820,7 +831,7 @@
     [/^(home)?$/, () => ["home", home()]], [/^chapters$/, () => ["contents", contents()]], [/^ch-(\d+)$/, (m) => (chap(+m[1]) ? ["reader", reader(+m[1]), +m[1]] : ["notfound", +m[1] > C.released && +m[1] <= 26 ? unreleased(+m[1]) : notFound()])],
     [/^codex$/, () => ["codex", codex()]], [/^story$/, () => ["story", story()]],
     [/^tears$/, () => ["tears", tearsPage()]],
-    [/^powers$/, () => ["powers", sealedPage("", "Powers", "One energy, latent in everyone, answering what a person is actually resolved to do. Nobody has awakened yet.")]],
+    [/^powers$/, () => ["powers", powers()]],
     [/^about$/, () => ["about", about()]],
     [/^author$/, () => ["author", author()]],
     [/^disclaimer$/, () => ["disclaimer", disclaimer()]],
@@ -917,7 +928,7 @@
   { const ua = navigator.userAgent; if (/Instagram/i.test(ua)) track("inapp-instagram"); else if (/FBAN|FBAV|FB_IAB/.test(ua)) track("inapp-facebook"); }
   // moving between pages without reloading: internal links push the path, the back button pops it
   // pages that are not the app's (the bow's page, /void-bow/, with its own three.js scene) load as pages of their own
-  const OUTSIDE = /^\/void-bow\//;
+  const OUTSIDE = /^\/(powers\/)?void-bow\//;
   function nav(path) { if (OUTSIDE.test(path)) { location.assign(path); return; } if (path === location.pathname + location.search) return; history.pushState(null, "", path); go(false); }
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest("a[href]"); if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || a.target) return;
