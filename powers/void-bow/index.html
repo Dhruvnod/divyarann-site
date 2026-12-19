@@ -31,7 +31,7 @@
 /* the bow's page opens once the reader has read Chapter Eight (their progress on this device: divyarann-progress, as the rest of the site keeps it) */
 (function () { var r = 0, P = {}; try { P = JSON.parse(localStorage.getItem("divyarann-progress") || "{}") || {}; } catch (e) {}
   if (P.demo) r = +P.demo; else for (var k in (P.read || {})) r = Math.max(r, +k);
-  if (Math.min(r, 11) < 8) document.documentElement.classList.add("sealed"); })();
+  if (Math.min(r, 12) < 8) document.documentElement.classList.add("sealed"); })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Source+Serif+4:ital,wght@0,400;1,400&family=Instrument+Sans:wght@400..500&display=swap" rel="stylesheet">
